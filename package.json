@@ -1,6 +1,6 @@
 {
 	"name": "misskey-connector",
-	"version": "1.0.0",
+	"version": "2.2.3",
 	"description": "Misskeyからノートを投稿したり、Misskeyのノートを埋め込めるようになります。",
 	"main": "main.js",
 	"scripts": {
