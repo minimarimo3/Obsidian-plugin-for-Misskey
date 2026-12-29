@@ -47,6 +47,15 @@ jobs:
         run: |
           tag="${GITHUB_REF#refs/tags/}"
 
+          # A maintainer may already have prepared a release manually.
+          # Never replace existing assets or create a duplicate release.
+          if assets="$(gh release view "$tag" --json assets --jq '.assets[].name')"; then
+            printf '%s\n' "$assets" | grep -Fxq main.js
+            printf '%s\n' "$assets" | grep -Fxq manifest.json
+            echo "Release already has both required assets."
+            exit 0
+          fi
+
           gh release create "$tag" \
             --title="$tag" \
             --draft \
